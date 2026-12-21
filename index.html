@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulário de alinhamento - Implantação da Folha - Domínio Empresarial</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#333;background:#f4f4f4;font-size:15px;line-height:1.4}
+header.top{background:linear-gradient(90deg,#1c4824,#276b3c);color:#fff;padding:20px 20px;position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;right:60px;top:0;bottom:0;width:54px;background:#f38b2a;transform:skewX(-22deg)}
+header.top:before{content:"";position:absolute;right:24px;top:0;bottom:0;width:9px;background:#fff;transform:skewX(-22deg)}
+header.top .wrap{max-width:900px;margin:0 auto;display:flex;gap:16px;align-items:center;padding-right:110px}
+.seal{flex:none;width:58px;height:58px;border-radius:50%;background:#f79422;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.brand{color:#ffd9b8;font-weight:bold;font-size:13px;margin-bottom:4px}
+h1.main-title{margin:0 0 6px;font-size:24px;color:#fff}
+.aviso{display:flex;gap:14px;align-items:center;background:#d64000;color:#fff;border-radius:10px;padding:14px 18px;margin:16px 0;box-shadow:0 3px 10px rgba(214,64,0,.25);font-size:16px;text-align:left}
+.aviso .ic{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:#d64000;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}
+.aviso b{font-size:17px;letter-spacing:.02em}
+.aviso span.s{display:block;font-size:13px;opacity:.95;margin-top:2px}
+.bar button.save{background:#fff;color:#123015;border-color:#123015}
+.bar button.gen{background:#d64000;color:#fff;font-weight:bold;font-size:16px;padding:11px 26px;border:2px solid #d64000;border-radius:8px;box-shadow:0 3px 10px rgba(214,64,0,.45);animation:pulse 2.2s infinite}
+.bar button.gen:hover,button.big-gen:hover{background:#b83700;border-color:#b83700}
+button.big-gen{display:block;width:100%;max-width:560px;margin:14px auto 10px;background:#d64000;color:#fff;font-weight:800;font-size:22px;padding:20px 30px;border:3px solid #d64000;border-radius:12px;box-shadow:0 6px 18px rgba(214,64,0,.45);animation:pulse 2.2s infinite;letter-spacing:.02em}
+button.big-gen small{display:block;font-size:14px;font-weight:400;margin-top:4px;opacity:.95}
+@keyframes pulse{0%,100%{box-shadow:0 3px 10px rgba(214,64,0,.45)}50%{box-shadow:0 0 0 7px rgba(214,64,0,.18),0 3px 14px rgba(214,64,0,.5)}}
+.bar .wrap{flex-wrap:wrap}
+#saved{color:#2e7d32!important;font-weight:bold}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:#fff;border-radius:12px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modal .box .hd{background:#d64000;color:#fff;padding:16px 20px;font-size:19px;font-weight:bold}
+#modal .box .bd{padding:18px 20px;font-size:15px}
+#modal .box .ft{padding:0 20px 18px;text-align:right}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ddd;padding:8px 14px}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:0}
+.prog{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fa6400;transition:width .2s}
+.bar span{font-size:12px;color:#666;white-space:nowrap}
+.bar button{font-size:12px}
+.intro{background:#fff1e6;border:1px solid #fa6400;border-radius:6px;padding:12px 16px;margin:16px 0}
+.intro b{color:#d64f00}
+.intro ol{margin:6px 0 0 18px;padding:0}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px 18px;margin:16px 0}
+h1.title{font-size:19px;color:#d64f00;margin:0 0 10px}
+h2.title{font-size:15px;color:#333;margin:14px 0 8px;padding-top:6px;border-top:1px solid #eee}
+.sub.hidden,.hidden{display:none!important}
+.note{font-size:13px;color:#555;font-style:italic;margin:6px 0}
+.q{padding:10px 0;border-top:1px dashed #e4e4e4}
+.q:first-of-type{border-top:0}
+.qh{display:flex;gap:10px;margin-bottom:6px}
+.qid{flex:none;background:#f2f2f2;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:bold;color:#555;height:20px;line-height:20px}
+.qt{font-weight:bold}
+textarea,input[type=text],input[type=date]{font:inherit;border:1px solid #bbb;border-radius:4px;padding:6px 8px;background:#fafafa;width:100%}
+textarea{resize:vertical;min-height:44px}
+textarea:focus,input:focus{outline:2px solid #fa6400;background:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.opt{display:flex;align-items:flex-start;gap:6px;padding:3px 0;cursor:pointer}
+.opt input.opt-in{margin-top:4px;flex:none;accent-color:#fa6400}
+.opt.other{grid-column:1/-1;align-items:center}
+.opt.other .otxt{flex:1;max-width:420px;padding:3px 8px}
+.extra{margin-top:8px}
+.extra label{display:block;font-size:13px;font-style:italic;color:#555;margin-bottom:3px}
+input[type=date]{width:auto;min-width:180px}
+.scale{border:1px solid #ddd;border-radius:6px;overflow:hidden;margin:8px 0}
+.scale-head,.srow{display:grid;grid-template-columns:1fr repeat(6,48px);align-items:center}
+.scale-head{background:#fa6400;color:#fff;padding:6px 8px;font-size:13px;text-align:center}
+.srow{padding:4px 8px!important;border-top:1px solid #eee!important;font-size:14px}
+.sname{padding-right:8px}
+.sc{display:flex;justify-content:center}
+.sc span{display:none}
+.sc input{accent-color:#fa6400;width:18px;height:18px}
+.drow{border-top:1px solid #eee}
+.dopts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+.dtx{width:auto!important;padding:2px 6px!important;margin-left:4px}
+.hint{background:#f7f7f7;border:1px dashed #bbb;border-radius:6px;padding:10px;margin:10px 0;font-size:13px;color:#555}
+.actions{background:#fff;border:2px solid #fa6400;border-radius:8px;padding:18px;margin:20px 0 40px;text-align:center}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #fa6400;background:#fff;color:#d64f00;padding:8px 16px}
+button.primary{background:#fa6400;color:#fff;font-weight:bold;font-size:16px;padding:12px 28px}
+#result{display:none;text-align:left;margin-top:16px}
+#result textarea{height:240px;font-family:Consolas,monospace;font-size:12px;background:#fff}
+footer{text-align:center;color:#888;font-size:12px;padding:0 0 30px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}.scale-head,.srow{grid-template-columns:1fr repeat(6,34px)}.sc input{width:16px;height:16px}}
+@media print{.bar,.actions,.aviso,#modal{display:none!important}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<div class="seal">Folha<br>de Pag.</div><div>
+<div class="brand">Thomson Reuters | Domínio Empresarial</div>
+<h1 class="main-title">Formulário de alinhamento para a implantação da Folha de Pagamento</h1>
+<div>Este formulário nos ajuda a conhecer a realidade da sua empresa para montar uma implantação sob medida e um cronograma para as particularidades da sua operação.</div>
+</div></div></header>
+<div class="bar"><div class="wrap"><div class="prog" id="prog"><i></i></div><span id="progtxt"></span><span id="restored" style="display:none;color:#d64f00">rascunho recuperado</span><span id="saved"></span><button id="btn-salvar" class="save" type="button">Salvar</button><button id="btn-gerar" class="gen" type="button">&#11015; Gerar TXT</button></div></div>
+<main class="wrap">
+<div class="intro"><b>Como preencher</b>
+<ol>
+<li>Marque as opções clicando nelas e escreva nos campos de texto.</li>
+<li>Se não souber a resposta, marque "Não sei" (ou escreva "vou levantar") e siga em frente. Isso vira uma pendência a combinar, não atrasa nada.</li>
+<li>Responda sobre como a empresa trabalha hoje, e não sobre como gostaria de trabalhar.</li>
+<li>Não escreva senhas, CPF de empregados nem outros dados pessoais. Quando precisarmos do certificado digital, combinaremos um canal seguro.</li>
+<li>Suas respostas são salvas automaticamente neste computador enquanto você preenche. Você também pode clicar em <b>Salvar</b> a qualquer momento, fechar a página e continuar depois, no mesmo computador e navegador.</li>
+<li>Ao terminar, clique em <b>Gerar TXT</b>. Será baixado um arquivo de texto (.txt) com as suas respostas.</li>
+<li>Envie esse arquivo TXT para o <b>Analista de Implantação responsável pelos seus treinamentos</b>.</li>
+</ol>
+<div style="margin-top:6px;font-size:13px">As respostas serão usadas apenas para planejar a sua implantação.</div></div>
+<div class="aviso"><div class="ic">!</div><div><b>IMPORTANTE: depois de gerar o arquivo TXT com as respostas, envie-o para o Analista de Implantação responsável pelos seus treinamentos.</b><span class="s">Sem esse arquivo não conseguimos analisar as suas respostas nem montar o cronograma da sua implantação.</span></div></div>
+<form id="form" onsubmit="return false">
+<section class="card">
+<div class="sub"><h2 class="title" data-out="h2">Identificação</h2>
+<div class="q" data-qid="0.1" data-type="text" data-text="Razão social">
+<div class="qh"><span class="qid">0.1</span><span class="qt">Razão social</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="0.2" data-type="text" data-text="Nome de quem está preenchendo">
+<div class="qh"><span class="qid">0.2</span><span class="qt">Nome de quem está preenchendo</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="0.3" data-type="text" data-text="Cargo e área">
+<div class="qh"><span class="qid">0.3</span><span class="qt">Cargo e área</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="0.4" data-type="text" data-text="E-mail e telefone para contato">
+<div class="qh"><span class="qid">0.4</span><span class="qt">E-mail e telefone para contato</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">1. Sobre a sua empresa</h1>
+<div class="q" data-qid="1.1" data-type="text" data-text="Qual é a atividade principal da empresa?">
+<div class="qh"><span class="qid">1.1</span><span class="qt">Qual é a atividade principal da empresa?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="1.2" data-type="single" data-text="Regime tributário">
+<div class="qh"><span class="qid">1.2</span><span class="qt">Regime tributário</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_1_2" value="Simples Nacional"> <span>Simples Nacional</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_2" value="MEI"> <span>MEI</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_2" value="Lucro Presumido"> <span>Lucro Presumido</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_2" value="Lucro Real"> <span>Lucro Real</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_2" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="1.3" data-type="single" data-text="Estrutura da empresa">
+<div class="qh"><span class="qid">1.3</span><span class="qt">Estrutura da empresa</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_1_3" value="Somente a matriz (1 CNPJ)"> <span>Somente a matriz (1 CNPJ)</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_3" value="Matriz e filiais"> <span>Matriz e filiais</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_3" value="Várias empresas do mesmo grupo, cada uma com folha"> <span>Várias empresas do mesmo grupo, cada uma com folha</span></label>
+</div>
+</div>
+<div class="q" data-qid="1.4" data-type="single" data-text="Quantos empregados ativos a empresa tem hoje?">
+<div class="qh"><span class="qid">1.4</span><span class="qt">Quantos empregados ativos a empresa tem hoje?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_1_4" value="Até 20"> <span>Até 20</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_4" value="21 a 50"> <span>21 a 50</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_4" value="51 a 100"> <span>51 a 100</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_4" value="101 a 300"> <span>101 a 300</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_4" value="301 a 1.000"> <span>301 a 1.000</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_4" value="Mais de 1.000"> <span>Mais de 1.000</span></label>
+</div>
+<div class="extra" data-label="Número aproximado de empregados:"><label>Número aproximado de empregados:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="1.5" data-type="multi" data-text="Quais tipos de contratação existem na empresa?">
+<div class="qh"><span class="qid">1.5</span><span class="qt">Quais tipos de contratação existem na empresa?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Mensalista"> <span>Mensalista</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Horista"> <span>Horista</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Quinzenal ou semanal"> <span>Quinzenal ou semanal</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Aprendiz"> <span>Aprendiz</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Estagiário"> <span>Estagiário</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Intermitente"> <span>Intermitente</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Temporário"> <span>Temporário</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Autônomo com RPA"> <span>Autônomo com RPA</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Sócio com pró-labore"> <span>Sócio com pró-labore</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_5" value="Diretor ou conselheiro"> <span>Diretor ou conselheiro</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_1_5" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="1.6" data-type="multi" data-text="Onde as pessoas trabalham?">
+<div class="qh"><span class="qid">1.6</span><span class="qt">Onde as pessoas trabalham?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_6" value="Sede"> <span>Sede</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_6" value="Filiais"> <span>Filiais</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_6" value="Obras ou projetos"> <span>Obras ou projetos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_6" value="Em clientes ou tomadores"> <span>Em clientes ou tomadores</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_6" value="Home office"> <span>Home office</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_1_6" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="1.7" data-type="single" data-text="Há empregados com mais de um vínculo (na empresa ou em outra) que impacte o INSS ou o IR?">
+<div class="qh"><span class="qid">1.7</span><span class="qt">Há empregados com mais de um vínculo (na empresa ou em outra) que impacte o INSS ou o IR?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_1_8" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_8" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_8" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="1.8" data-type="single" data-text="Quem faz a contabilidade e as obrigações da empresa?">
+<div class="qh"><span class="qid">1.8</span><span class="qt">Quem faz a contabilidade e as obrigações da empresa?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_1_9" value="Escritório externo"> <span>Escritório externo</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_9" value="Contabilidade interna"> <span>Contabilidade interna</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_1_9" value="As duas"> <span>As duas</span></label>
+<label class="opt other"><input class="opt-in" type="radio" name="q_1_9" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="1.9" data-type="text" data-text="Como a contabilidade recebe as informações da folha hoje (relatórios, arquivo, lançamento manual) e o que ela espera receber?">
+<div class="qh"><span class="qid">1.9</span><span class="qt">Como a contabilidade recebe as informações da folha hoje (relatórios, arquivo, lançamento manual) e o que ela espera receber?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="1.10" data-type="multi" data-text="O que a empresa vai usar do Domínio nesta fase?">
+<div class="qh"><span class="qid">1.10</span><span class="qt">O que a empresa vai usar do Domínio nesta fase?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_11" value="Folha de Pagamento"> <span>Folha de Pagamento</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_11" value="SST (segurança do trabalho)"> <span>SST (segurança do trabalho)</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_11" value="Portal do Empregado"> <span>Portal do Empregado</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_11" value="Contábil"> <span>Contábil</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_11" value="Fiscal"> <span>Fiscal</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_1_11" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">2. De onde a empresa está vindo</h1>
+<div class="q" data-qid="2.1" data-type="single" data-text="Hoje, quem calcula a folha de pagamento da empresa?">
+<div class="qh"><span class="qid">2.1</span><span class="qt">Hoje, quem calcula a folha de pagamento da empresa?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_2_1" value="Um escritório de contabilidade ou empresa terceirizada, e vamos passar a fazer internamente (responda a parte 2A)" data-sets="A"> <span>Um escritório de contabilidade ou empresa terceirizada, e vamos passar a fazer internamente (responda a parte 2A)</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_2_1" value="A própria empresa, em outro sistema, e vamos apenas trocar de sistema (responda a parte 2B)" data-sets="B"> <span>A própria empresa, em outro sistema, e vamos apenas trocar de sistema (responda a parte 2B)</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_2_1" value="Ainda não existe folha estruturada ou a empresa é nova (responda a parte 2C)" data-sets="C"> <span>Ainda não existe folha estruturada ou a empresa é nova (responda a parte 2C)</span></label>
+</div>
+</div>
+<div class="hint" id="condhint">Responda a pergunta 2.1 para ver a parte da seção 2 que se aplica à sua empresa (2A, 2B ou 2C).</div><div class="sub hidden" data-cond="A"><h2 class="title" data-out="h2">2A. Responda se hoje um escritório faz a folha e vocês vão internalizar</h2>
+<div class="q" data-qid="A.1" data-type="text" data-text="Nome do escritório atual e data prevista de término do contrato ou da transição.">
+<div class="qh"><span class="qid">A.1</span><span class="qt">Nome do escritório atual e data prevista de término do contrato ou da transição.</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="A.2" data-type="single" data-text="O escritório dará apoio durante a transição, inclusive no mês da virada?">
+<div class="qh"><span class="qid">A.2</span><span class="qt">O escritório dará apoio durante a transição, inclusive no mês da virada?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_2" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_2" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_2" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, por quanto tempo:"><label>Se sim, por quanto tempo:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="A.3" data-type="multi" data-text="O que o escritório vai entregar na saída?">
+<div class="qh"><span class="qid">A.3</span><span class="qt">O que o escritório vai entregar na saída?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_3" value="Base de dados ou arquivos do sistema"> <span>Base de dados ou arquivos do sistema</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_3" value="Relatórios das folhas fechadas"> <span>Relatórios das folhas fechadas</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_3" value="Acumulados de 13º, férias e FGTS"> <span>Acumulados de 13º, férias e FGTS</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_3" value="Histórico dos empregados"> <span>Histórico dos empregados</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_3" value="Ainda não combinamos"> <span>Ainda não combinamos</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_A_3" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="A.4" data-type="single" data-text="Como o eSocial é acessado hoje?">
+<div class="qh"><span class="qid">A.4</span><span class="qt">Como o eSocial é acessado hoje?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_4" value="Com o certificado digital da própria empresa"> <span>Com o certificado digital da própria empresa</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_4" value="Com procuração para o escritório"> <span>Com procuração para o escritório</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_4" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="A.5" data-type="single" data-text="Tipo de certificado digital da empresa">
+<div class="qh"><span class="qid">A.5</span><span class="qt">Tipo de certificado digital da empresa</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_5" value="A1 (arquivo instalado)"> <span>A1 (arquivo instalado)</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_5" value="A3 (token ou cartão)"> <span>A3 (token ou cartão)</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_5" value="A empresa não tem certificado"> <span>A empresa não tem certificado</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_5" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Validade do certificado:"><label>Validade do certificado:</label><input type="date"></div>
+</div>
+<div class="q" data-qid="A.6" data-type="single" data-text="Como está o eSocial hoje?">
+<div class="qh"><span class="qid">A.6</span><span class="qt">Como está o eSocial hoje?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_6" value="Em dia, sem pendências"> <span>Em dia, sem pendências</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_6" value="Há pendências ou rejeições"> <span>Há pendências ou rejeições</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_6" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se há pendências, descreva:"><label>Se há pendências, descreva:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="A.7" data-type="single" data-text="A empresa já enviou eventos ao eSocial em ambiente oficial (produção)?">
+<div class="qh"><span class="qid">A.7</span><span class="qt">A empresa já enviou eventos ao eSocial em ambiente oficial (produção)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_7" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_7" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_7" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Último período fechado e enviado (mês/ano):"><label>Último período fechado e enviado (mês/ano):</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="A.8" data-type="single" data-text="Os cadastros dos empregados estão completos (endereço, dependentes, escolaridade, raça/cor, jornada)?">
+<div class="qh"><span class="qid">A.8</span><span class="qt">Os cadastros dos empregados estão completos (endereço, dependentes, escolaridade, raça/cor, jornada)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_8" value="Sim, completos"> <span>Sim, completos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_8" value="Parcialmente"> <span>Parcialmente</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_8" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_8" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="A.9" data-type="single" data-text="Os períodos de férias (vencidas, a vencer, saldos) estão controlados e atualizados?">
+<div class="qh"><span class="qid">A.9</span><span class="qt">Os períodos de férias (vencidas, a vencer, saldos) estão controlados e atualizados?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_9" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_9" value="Parcialmente"> <span>Parcialmente</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_9" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_9" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="A.10" data-type="single" data-text="Há admissões, rescisões, afastamentos ou férias em andamento no mês da virada?">
+<div class="qh"><span class="qid">A.10</span><span class="qt">Há admissões, rescisões, afastamentos ou férias em andamento no mês da virada?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_A_10" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_10" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_A_10" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, descreva:"><label>Se sim, descreva:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="A.11" data-type="multi" data-text="O que o escritório faz hoje que a empresa vai passar a fazer?">
+<div class="qh"><span class="qid">A.11</span><span class="qt">O que o escritório faz hoje que a empresa vai passar a fazer?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Cálculo mensal da folha"> <span>Cálculo mensal da folha</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Férias"> <span>Férias</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Rescisões"> <span>Rescisões</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="13º salário"> <span>13º salário</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Envio do eSocial"> <span>Envio do eSocial</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Guias de INSS e FGTS"> <span>Guias de INSS e FGTS</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Informe de rendimentos"> <span>Informe de rendimentos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="Atendimento a empregados e sindicato"> <span>Atendimento a empregados e sindicato</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_A_11" value="SST"> <span>SST</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_A_11" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="A.12" data-type="text" data-text="Quais regras do escritório vocês não conhecem (rubricas &quot;da casa&quot;, médias, descontos, convenções)? Liste o que souber.">
+<div class="qh"><span class="qid">A.12</span><span class="qt">Quais regras do escritório vocês não conhecem (rubricas &quot;da casa&quot;, médias, descontos, convenções)? Liste o que souber.</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="A.13" data-type="text" data-text="Como pretendem garantir o informe de rendimentos do ano, já que parte da folha foi calculada fora do Domínio?">
+<div class="qh"><span class="qid">A.13</span><span class="qt">Como pretendem garantir o informe de rendimentos do ano, já que parte da folha foi calculada fora do Domínio?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</div>
+<div class="sub hidden" data-cond="B"><h2 class="title" data-out="h2">2B. Responda se a empresa já calcula a folha e só vai trocar de sistema</h2>
+<div class="q" data-qid="B.1" data-type="text" data-text="Qual sistema usam hoje e há quanto tempo?">
+<div class="qh"><span class="qid">B.1</span><span class="qt">Qual sistema usam hoje e há quanto tempo?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="B.2" data-type="single" data-text="Situação da conversão de dados para o Domínio">
+<div class="qh"><span class="qid">B.2</span><span class="qt">Situação da conversão de dados para o Domínio</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_B_2" value="Já recebemos e conferimos"> <span>Já recebemos e conferimos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_2" value="Já foi feita, mas ainda não conferimos"> <span>Já foi feita, mas ainda não conferimos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_2" value="Solicitada, aguardando"> <span>Solicitada, aguardando</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_2" value="Ainda não solicitada"> <span>Ainda não solicitada</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_2" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="B.3" data-type="text" data-text="Quem vai conferir a conversão do lado da empresa? (nome e cargo)">
+<div class="qh"><span class="qid">B.3</span><span class="qt">Quem vai conferir a conversão do lado da empresa? (nome e cargo)</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="B.4" data-type="single" data-text="Vão trabalhar em paralelo (calcular nos dois sistemas por um período)?">
+<div class="qh"><span class="qid">B.4</span><span class="qt">Vão trabalhar em paralelo (calcular nos dois sistemas por um período)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_B_4" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_4" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_4" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Em quais meses (competências)?"><label>Em quais meses (competências)?</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="B.5" data-type="single" data-text="Até a data de corte, os envios oficiais ao eSocial continuam sendo feitos pelo sistema atual?">
+<div class="qh"><span class="qid">B.5</span><span class="qt">Até a data de corte, os envios oficiais ao eSocial continuam sendo feitos pelo sistema atual?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_B_5" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_5" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_5" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="B.6" data-type="multi" data-text="No paralelo, como o Domínio será mantido igual ao sistema atual (admissões, rescisões, férias)?">
+<div class="qh"><span class="qid">B.6</span><span class="qt">No paralelo, como o Domínio será mantido igual ao sistema atual (admissões, rescisões, férias)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_B_6" value="Importando as admissões pelo eSocial"> <span>Importando as admissões pelo eSocial</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_B_6" value="Digitando no Domínio"> <span>Digitando no Domínio</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_B_6" value="Importando por planilha"> <span>Importando por planilha</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_B_6" value="Ainda não definimos"> <span>Ainda não definimos</span></label>
+</div>
+</div>
+<div class="q" data-qid="B.7" data-type="single" data-text="Alguém da equipe já usou o Domínio ou assistiu a uma demonstração?">
+<div class="qh"><span class="qid">B.7</span><span class="qt">Alguém da equipe já usou o Domínio ou assistiu a uma demonstração?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_B_7" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_7" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_7" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, quem e em qual módulo:"><label>Se sim, quem e em qual módulo:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="B.8" data-type="text" data-text="O que o sistema atual faz bem e vocês não querem perder?">
+<div class="qh"><span class="qid">B.8</span><span class="qt">O que o sistema atual faz bem e vocês não querem perder?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="B.9" data-type="text" data-text="Quais são as maiores dificuldades ou limitações do sistema atual? (por exemplo, rateio por obra, cálculos proporcionais, relatórios)">
+<div class="qh"><span class="qid">B.9</span><span class="qt">Quais são as maiores dificuldades ou limitações do sistema atual? (por exemplo, rateio por obra, cálculos proporcionais, relatórios)</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="B.10" data-type="text" data-text="Quais relatórios vocês usam todo mês (conferência, gerenciais, contabilidade)?">
+<div class="qh"><span class="qid">B.10</span><span class="qt">Quais relatórios vocês usam todo mês (conferência, gerenciais, contabilidade)?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="B.11" data-type="text" data-text="Existem rubricas, fórmulas ou rotinas personalizadas no sistema atual? Liste cada uma com a regra de cálculo (você pode anexar uma planilha).">
+<div class="qh"><span class="qid">B.11</span><span class="qt">Existem rubricas, fórmulas ou rotinas personalizadas no sistema atual? Liste cada uma com a regra de cálculo (você pode anexar uma planilha).</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="B.12" data-type="single" data-text="Vão precisar consultar folhas antigas no sistema atual depois da troca?">
+<div class="qh"><span class="qid">B.12</span><span class="qt">Vão precisar consultar folhas antigas no sistema atual depois da troca?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_B_12" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_12" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_B_12" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Por quanto tempo manterão o acesso?"><label>Por quanto tempo manterão o acesso?</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+</div>
+<div class="sub hidden" data-cond="C"><h2 class="title" data-out="h2">2C. Responda se a empresa é nova ou não tem folha estruturada</h2>
+<div class="q" data-qid="C.1" data-type="date" data-text="Data prevista das primeiras admissões">
+<div class="qh"><span class="qid">C.1</span><span class="qt">Data prevista das primeiras admissões</span></div>
+<input class="main" type="date">
+</div>
+<div class="q" data-qid="C.2" data-type="single" data-text="Já existem empregados ativos no eSocial?">
+<div class="qh"><span class="qid">C.2</span><span class="qt">Já existem empregados ativos no eSocial?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_C_2" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_C_2" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_C_2" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="C.3" data-type="text" data-text="Quem será o responsável pelo departamento pessoal e que experiência tem com folha e eSocial?">
+<div class="qh"><span class="qid">C.3</span><span class="qt">Quem será o responsável pelo departamento pessoal e que experiência tem com folha e eSocial?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="C.4" data-type="single" data-text="Já existem sindicato, convenção coletiva e regras de pagamento definidos?">
+<div class="qh"><span class="qid">C.4</span><span class="qt">Já existem sindicato, convenção coletiva e regras de pagamento definidos?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_C_4" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_C_4" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_C_4" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, descreva:"><label>Se sim, descreva:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">3. Sua equipe e o conhecimento em DP, eSocial e legislação</h1>
+<div class="q" data-qid="3.1" data-type="text" data-text="Quantas pessoas trabalham no departamento pessoal?">
+<div class="qh"><span class="qid">3.1</span><span class="qt">Quantas pessoas trabalham no departamento pessoal?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="3.2" data-type="single" data-text="Tempo de experiência da equipe com folha de pagamento">
+<div class="qh"><span class="qid">3.2</span><span class="qt">Tempo de experiência da equipe com folha de pagamento</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_3_3" value="Menos de 1 ano"> <span>Menos de 1 ano</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_3" value="De 1 a 3 anos"> <span>De 1 a 3 anos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_3" value="De 3 a 5 anos"> <span>De 3 a 5 anos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_3" value="Mais de 5 anos"> <span>Mais de 5 anos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_3" value="Varia muito entre as pessoas"> <span>Varia muito entre as pessoas</span></label>
+</div>
+</div>
+<div class="q" data-qid="3.3" data-type="single" data-text="Tempo de experiência da equipe com eSocial">
+<div class="qh"><span class="qid">3.3</span><span class="qt">Tempo de experiência da equipe com eSocial</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_3_4" value="Menos de 1 ano"> <span>Menos de 1 ano</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_4" value="De 1 a 3 anos"> <span>De 1 a 3 anos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_4" value="De 3 a 5 anos"> <span>De 3 a 5 anos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_4" value="Mais de 5 anos"> <span>Mais de 5 anos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_4" value="Varia muito entre as pessoas"> <span>Varia muito entre as pessoas</span></label>
+</div>
+</div>
+<div class="q" data-qid="3.4" data-type="single" data-text="Alguém da equipe já trabalhou com o sistema Domínio?">
+<div class="qh"><span class="qid">3.4</span><span class="qt">Alguém da equipe já trabalhou com o sistema Domínio?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_3_5" value="Ninguém"> <span>Ninguém</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_5" value="Algumas pessoas"> <span>Algumas pessoas</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_5" value="Todos"> <span>Todos</span></label>
+</div>
+</div>
+<div class="sub"><div class="q" data-qid="3.5" data-type="text" data-text="Quais assuntos mais geram dúvida ou retrabalho hoje?">
+<div class="qh"><span class="qid">3.5</span><span class="qt">Quais assuntos mais geram dúvida ou retrabalho hoje?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="3.6" data-type="multi" data-text="Como a equipe se mantém atualizada com a legislação?">
+<div class="qh"><span class="qid">3.6</span><span class="qt">Como a equipe se mantém atualizada com a legislação?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_3_8" value="Sindicato"> <span>Sindicato</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_3_8" value="Assessoria jurídica ou consultoria"> <span>Assessoria jurídica ou consultoria</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_3_8" value="Cursos e treinamentos"> <span>Cursos e treinamentos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_3_8" value="Portais e comunidades"> <span>Portais e comunidades</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_3_8" value="Fornecedor do sistema"> <span>Fornecedor do sistema</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_3_8" value="Escritório contábil"> <span>Escritório contábil</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_3_8" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="3.7" data-type="single" data-text="Quando um evento do eSocial é rejeitado ou dá inconsistência, o que a equipe faz?">
+<div class="qh"><span class="qid">3.7</span><span class="qt">Quando um evento do eSocial é rejeitado ou dá inconsistência, o que a equipe faz?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_3_9" value="Corrige sozinha"> <span>Corrige sozinha</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_9" value="Corrige com ajuda de alguém"> <span>Corrige com ajuda de alguém</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_9" value="Depende do escritório ou do suporte"> <span>Depende do escritório ou do suporte</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_9" value="Nunca aconteceu"> <span>Nunca aconteceu</span></label>
+</div>
+</div>
+<div class="q" data-qid="3.8" data-type="single" data-text="Quem cuida do SST (segurança do trabalho) na empresa?">
+<div class="qh"><span class="qid">3.8</span><span class="qt">Quem cuida do SST (segurança do trabalho) na empresa?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_3_10" value="Equipe interna"> <span>Equipe interna</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_10" value="Empresa terceirizada"> <span>Empresa terceirizada</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_10" value="O próprio DP"> <span>O próprio DP</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_3_10" value="Não temos"> <span>Não temos</span></label>
+</div>
+</div>
+<div class="q" data-qid="3.9" data-type="text" data-text="Quem envia os eventos de SST ao eSocial (por exemplo, S-2240, S-2220 e S-2210)?">
+<div class="qh"><span class="qid">3.9</span><span class="qt">Quem envia os eventos de SST ao eSocial (por exemplo, S-2240, S-2220 e S-2210)?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">4. Prazos e disponibilidade</h1>
+<div class="q" data-qid="4.1" data-type="text" data-text="Qual é o mês e a data de pagamento da primeira folha oficial que será calculada no Domínio?">
+<div class="qh"><span class="qid">4.1</span><span class="qt">Qual é o mês e a data de pagamento da primeira folha oficial que será calculada no Domínio?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="4.2" data-type="single" data-text="Haverá um período de paralelo (calcular no Domínio e no sistema atual ao mesmo tempo)?">
+<div class="qh"><span class="qid">4.2</span><span class="qt">Haverá um período de paralelo (calcular no Domínio e no sistema atual ao mesmo tempo)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_4_2" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_4_2" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_4_2" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Em quais meses?"><label>Em quais meses?</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="4.3" data-type="multi" data-text="Por que o paralelo é necessário?">
+<div class="qh"><span class="qid">4.3</span><span class="qt">Por que o paralelo é necessário?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_3" value="Informe de rendimentos"> <span>Informe de rendimentos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_3" value="Contabilidade"> <span>Contabilidade</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_3" value="Segurança e conferência dos valores"> <span>Segurança e conferência dos valores</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_3" value="Exigência da diretoria"> <span>Exigência da diretoria</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_4_3" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="4.4" data-type="multi" data-text="Existe alguma data crítica nos próximos meses?">
+<div class="qh"><span class="qid">4.4</span><span class="qt">Existe alguma data crítica nos próximos meses?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_4" value="13º salário"> <span>13º salário</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_4" value="Férias coletivas"> <span>Férias coletivas</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_4" value="Data-base de sindicato"> <span>Data-base de sindicato</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_4" value="Fechamento contábil ou auditoria"> <span>Fechamento contábil ou auditoria</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_4" value="Informe de rendimentos"> <span>Informe de rendimentos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_4_4" value="Troca do sistema de ponto"> <span>Troca do sistema de ponto</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_4_4" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+<div class="extra" data-label="Datas importantes:"><label>Datas importantes:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="4.5" data-type="single" data-text="Quando o salário é pago?">
+<div class="qh"><span class="qid">4.5</span><span class="qt">Quando o salário é pago?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_4_5" value="Até o 5º dia útil do mês seguinte"> <span>Até o 5º dia útil do mês seguinte</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_4_5" value="No último dia útil do mês"> <span>No último dia útil do mês</span></label>
+<label class="opt other"><input class="opt-in" type="radio" name="q_4_5" value="Em dia fixo do mês:" data-other="Em dia fixo do mês:"> <span>Em dia fixo do mês:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+<label class="opt other"><input class="opt-in" type="radio" name="q_4_5" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="4.6" data-type="text" data-text="Há adiantamento salarial? Em qual data e com quais regras (por exemplo, quem não recebe, férias, admitidos depois de certo dia)?">
+<div class="qh"><span class="qid">4.6</span><span class="qt">Há adiantamento salarial? Em qual data e com quais regras (por exemplo, quem não recebe, férias, admitidos depois de certo dia)?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="4.7" data-type="text" data-text="Há períodos em que a equipe não pode treinar (fechamento da folha, auditoria, férias coletivas)?">
+<div class="qh"><span class="qid">4.7</span><span class="qt">Há períodos em que a equipe não pode treinar (fechamento da folha, auditoria, férias coletivas)?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">5. Particularidades da sua operação</h1>
+<p class="note">Esta é a parte mais importante: ela vira regras, rubricas, fórmulas e treinamentos específicos. Sempre que possível, escreva a regra com um exemplo.</p>
+<div class="sub"><h2 class="title" data-out="h2">5.1 Jornada, ponto e remuneração variável</h2>
+<div class="q" data-qid="5.1.1" data-type="multi" data-text="Como a jornada é controlada?">
+<div class="qh"><span class="qid">5.1.1</span><span class="qt">Como a jornada é controlada?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_1" value="Ponto eletrônico"> <span>Ponto eletrônico</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_1" value="Ponto por aplicativo"> <span>Ponto por aplicativo</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_1" value="Planilha"> <span>Planilha</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_1" value="Apontamento do responsável da obra"> <span>Apontamento do responsável da obra</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_1" value="Não há controle"> <span>Não há controle</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_1_1" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.1.2" data-type="text" data-text="Nome do sistema de ponto e tipo de arquivo que ele gera (txt, Excel etc.)">
+<div class="qh"><span class="qid">5.1.2</span><span class="qt">Nome do sistema de ponto e tipo de arquivo que ele gera (txt, Excel etc.)</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="5.1.3" data-type="single" data-text="O fornecedor do ponto consegue gerar o arquivo em outro layout (o do Domínio)?">
+<div class="qh"><span class="qid">5.1.3</span><span class="qt">O fornecedor do ponto consegue gerar o arquivo em outro layout (o do Domínio)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_3" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_3" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_3" value="Ainda não perguntei"> <span>Ainda não perguntei</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_3" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.1.4" data-type="multi" data-text="Quais jornadas existem?">
+<div class="qh"><span class="qid">5.1.4</span><span class="qt">Quais jornadas existem?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_4" value="Horário comercial"> <span>Horário comercial</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_4" value="Turnos fixos"> <span>Turnos fixos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_4" value="Escala"> <span>Escala</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_4" value="Noturno"> <span>Noturno</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_4" value="Banco de horas"> <span>Banco de horas</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_1_4" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.1.5" data-type="single" data-text="Há adicional noturno ou hora extra noturna?">
+<div class="qh"><span class="qid">5.1.5</span><span class="qt">Há adicional noturno ou hora extra noturna?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_5" value="Sim, regularmente"> <span>Sim, regularmente</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_5" value="Só às vezes"> <span>Só às vezes</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_5" value="Não"> <span>Não</span></label>
+</div>
+<div class="extra" data-label="Percentuais e regra:"><label>Percentuais e regra:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="5.1.6" data-type="multi" data-text="Quais percentuais de hora extra são usados?">
+<div class="qh"><span class="qid">5.1.6</span><span class="qt">Quais percentuais de hora extra são usados?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_6" value="50%"> <span>50%</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_6" value="60%"> <span>60%</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_6" value="100%"> <span>100%</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_1_6" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.1.7" data-type="single" data-text="A empresa tem trabalhador intermitente?">
+<div class="qh"><span class="qid">5.1.7</span><span class="qt">A empresa tem trabalhador intermitente?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_7" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_7" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_1_7" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Como é feita a convocação e o pagamento:"><label>Como é feita a convocação e o pagamento:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="5.1.8" data-type="multi" data-text="Há remuneração variável?">
+<div class="qh"><span class="qid">5.1.8</span><span class="qt">Há remuneração variável?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Comissões"> <span>Comissões</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Prêmio por tempo de serviço"> <span>Prêmio por tempo de serviço</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="PLR"> <span>PLR</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Gratificações"> <span>Gratificações</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Ajuda de custo"> <span>Ajuda de custo</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Diárias"> <span>Diárias</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Produtividade"> <span>Produtividade</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_1_8" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.2 Adicionais e médias</h2>
+<div class="q" data-qid="5.2.1" data-type="multi" data-text="Quais adicionais a empresa paga?">
+<div class="qh"><span class="qid">5.2.1</span><span class="qt">Quais adicionais a empresa paga?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_2_1" value="Insalubridade"> <span>Insalubridade</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_2_1" value="Periculosidade"> <span>Periculosidade</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_2_1" value="Adicional de transferência"> <span>Adicional de transferência</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_2_1" value="Nenhum"> <span>Nenhum</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_2_1" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.2.2" data-type="text" data-text="Como são calculadas as médias de horas extras e adicionais em férias, 13º e rescisão? Existe regra própria da empresa ou da convenção?">
+<div class="qh"><span class="qid">5.2.2</span><span class="qt">Como são calculadas as médias de horas extras e adicionais em férias, 13º e rescisão? Existe regra própria da empresa ou da convenção?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.3 Pagamento e adiantamento</h2>
+<div class="q" data-qid="5.3.1" data-type="multi" data-text="Como os empregados são pagos?">
+<div class="qh"><span class="qid">5.3.1</span><span class="qt">Como os empregados são pagos?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_3_1" value="Crédito em conta"> <span>Crédito em conta</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_3_1" value="PIX"> <span>PIX</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_3_1" value="Cheque"> <span>Cheque</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_3_1" value="Dinheiro"> <span>Dinheiro</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_3_1" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.3.2" data-type="text" data-text="Qual banco e qual layout de arquivo bancário a empresa usa? Quem gera o arquivo?">
+<div class="qh"><span class="qid">5.3.2</span><span class="qt">Qual banco e qual layout de arquivo bancário a empresa usa? Quem gera o arquivo?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.4 Benefícios e descontos</h2>
+<div class="q" data-qid="5.4.1" data-type="multi" data-text="Quais benefícios a empresa oferece?">
+<div class="qh"><span class="qid">5.4.1</span><span class="qt">Quais benefícios a empresa oferece?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Vale transporte"> <span>Vale transporte</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Vale alimentação ou refeição"> <span>Vale alimentação ou refeição</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Cesta básica"> <span>Cesta básica</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Plano de saúde"> <span>Plano de saúde</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Plano odontológico"> <span>Plano odontológico</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Seguro de vida"> <span>Seguro de vida</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Auxílio creche"> <span>Auxílio creche</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Auxílio educação"> <span>Auxílio educação</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Previdência privada"> <span>Previdência privada</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_4_1" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.4.2" data-type="text" data-text="Regras especiais dos benefícios (valores, quem tem direito, descontos de empregado)">
+<div class="qh"><span class="qid">5.4.2</span><span class="qt">Regras especiais dos benefícios (valores, quem tem direito, descontos de empregado)</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="5.4.3" data-type="multi" data-text="Plano de saúde ou odontológico: quantos beneficiários e como é cobrado?">
+<div class="qh"><span class="qid">5.4.3</span><span class="qt">Plano de saúde ou odontológico: quantos beneficiários e como é cobrado?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_3" value="Por faixa etária"> <span>Por faixa etária</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_3" value="Valor fixo"> <span>Valor fixo</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_3" value="Por dependente"> <span>Por dependente</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_3" value="Com coparticipação"> <span>Com coparticipação</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_3" value="Não temos plano"> <span>Não temos plano</span></label>
+</div>
+<div class="extra" data-label="Quantidade de beneficiários:"><label>Quantidade de beneficiários:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="5.4.4" data-type="single" data-text="Vocês têm a tabela de valores do plano por faixa etária?">
+<div class="qh"><span class="qid">5.4.4</span><span class="qt">Vocês têm a tabela de valores do plano por faixa etária?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_4" value="Sim, vou anexar"> <span>Sim, vou anexar</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_4" value="Sim, enviarei depois"> <span>Sim, enviarei depois</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_4" value="Ainda estamos solicitando"> <span>Ainda estamos solicitando</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_4" value="Não se aplica"> <span>Não se aplica</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.4.5" data-type="single" data-text="A empresa tem empregados com pensão alimentícia?">
+<div class="qh"><span class="qid">5.4.5</span><span class="qt">A empresa tem empregados com pensão alimentícia?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_5" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_5" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_4_5" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Quantos casos:"><label>Quantos casos:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="5.4.6" data-type="multi" data-text="Como a pensão é calculada?">
+<div class="qh"><span class="qid">5.4.6</span><span class="qt">Como a pensão é calculada?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_6" value="Percentual sobre o líquido"> <span>Percentual sobre o líquido</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_6" value="Percentual do salário mínimo"> <span>Percentual do salário mínimo</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_6" value="Valor fixo"> <span>Valor fixo</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_6" value="Também incide em férias e 13º"> <span>Também incide em férias e 13º</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_4_6" value="Não temos pensão"> <span>Não temos pensão</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_4_6" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.5 Sindicatos e convenção coletiva</h2>
+<div class="q" data-qid="5.5.1" data-type="single" data-text="A convenção coletiva está disponível para enviar?">
+<div class="qh"><span class="qid">5.5.1</span><span class="qt">A convenção coletiva está disponível para enviar?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_5_1" value="Sim, vou anexar"> <span>Sim, vou anexar</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_5_1" value="Sim, enviarei depois"> <span>Sim, enviarei depois</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_5_1" value="Não temos"> <span>Não temos</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_5_1" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.5.2" data-type="multi" data-text="A convenção tem regras que alteram o cálculo?">
+<div class="qh"><span class="qid">5.5.2</span><span class="qt">A convenção tem regras que alteram o cálculo?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Aviso prévio proporcional"> <span>Aviso prévio proporcional</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Piso salarial"> <span>Piso salarial</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Adicional específico"> <span>Adicional específico</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Regra de férias"> <span>Regra de férias</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Banco de horas"> <span>Banco de horas</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Estabilidade"> <span>Estabilidade</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Contribuições"> <span>Contribuições</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Não sei"> <span>Não sei</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_5_5_2" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.6 Obras, tomadores e rateio de custo (responda se aplicável)</h2>
+<div class="q" data-qid="5.6.1" data-type="single" data-text="A empresa trabalha com obras, projetos ou contratos por cliente que precisam ser controlados separadamente?">
+<div class="qh"><span class="qid">5.6.1</span><span class="qt">A empresa trabalha com obras, projetos ou contratos por cliente que precisam ser controlados separadamente?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_1" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_1" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_1" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.6.2" data-type="single" data-text="Cada obra ou cliente possui:">
+<div class="qh"><span class="qid">5.6.2</span><span class="qt">Cada obra ou cliente possui:</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_2" value="CNPJ próprio"> <span>CNPJ próprio</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_2" value="CNO"> <span>CNO</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_2" value="Os dois"> <span>Os dois</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_2" value="Nenhum dos dois"> <span>Nenhum dos dois</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_2" value="Não se aplica"> <span>Não se aplica</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.6.3" data-type="single" data-text="Um mesmo empregado pode trabalhar em mais de uma obra no mesmo mês?">
+<div class="qh"><span class="qid">5.6.3</span><span class="qt">Um mesmo empregado pode trabalhar em mais de uma obra no mesmo mês?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_3" value="Nunca"> <span>Nunca</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_3" value="Às vezes"> <span>Às vezes</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_3" value="Com frequência"> <span>Com frequência</span></label>
+</div>
+<div class="extra" data-label="Em até quantas obras:"><label>Em até quantas obras:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="5.6.4" data-type="single" data-text="Como o custo da folha é dividido entre obras ou centros de custo hoje?">
+<div class="qh"><span class="qid">5.6.4</span><span class="qt">Como o custo da folha é dividido entre obras ou centros de custo hoje?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_4" value="Não é dividido"> <span>Não é dividido</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_4" value="Manualmente em planilha"> <span>Manualmente em planilha</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_4" value="O sistema faz o rateio"> <span>O sistema faz o rateio</span></label>
+<label class="opt other"><input class="opt-in" type="radio" name="q_5_6_4" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="5.6.5" data-type="single" data-text="Equipes inteiras mudam de obra ao mesmo tempo?">
+<div class="qh"><span class="qid">5.6.5</span><span class="qt">Equipes inteiras mudam de obra ao mesmo tempo?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_5" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_5" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_5" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, quantas pessoas, em média:"><label>Se sim, quantas pessoas, em média:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="5.6.6" data-type="text" data-text="Existem regras que dependem do local da obra ou do cliente (por exemplo, adicional apenas em determinada obra)?">
+<div class="qh"><span class="qid">5.6.6</span><span class="qt">Existem regras que dependem do local da obra ou do cliente (por exemplo, adicional apenas em determinada obra)?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="5.6.7" data-type="single" data-text="A contabilidade precisa receber o custo por obra ou centro de custo?">
+<div class="qh"><span class="qid">5.6.7</span><span class="qt">A contabilidade precisa receber o custo por obra ou centro de custo?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_7" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_7" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_6_7" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Em qual formato:"><label>Em qual formato:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.7 SST e outros vínculos</h2>
+<div class="q" data-qid="5.7.1" data-type="multi" data-text="Quais rotinas de SST o DP precisa controlar no sistema?">
+<div class="qh"><span class="qid">5.7.1</span><span class="qt">Quais rotinas de SST o DP precisa controlar no sistema?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Exames (ASO)"> <span>Exames (ASO)</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Entrega de EPI"> <span>Entrega de EPI</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Treinamentos"> <span>Treinamentos</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Ambiente de trabalho"> <span>Ambiente de trabalho</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Monitoramento de saúde"> <span>Monitoramento de saúde</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Acidentes (CAT)"> <span>Acidentes (CAT)</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="PPP"> <span>PPP</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_1" value="Nenhuma"> <span>Nenhuma</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.7.2" data-type="single" data-text="Haverá usuários que só usarão o SST, com acesso restrito?">
+<div class="qh"><span class="qid">5.7.2</span><span class="qt">Haverá usuários que só usarão o SST, com acesso restrito?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_7_2" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_7_2" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_7_2" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.7.3" data-type="multi" data-text="A empresa tem:">
+<div class="qh"><span class="qid">5.7.3</span><span class="qt">A empresa tem:</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_3" value="Autônomos com RPA"> <span>Autônomos com RPA</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_3" value="Pró-labore"> <span>Pró-labore</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_3" value="Diretores ou conselheiros"> <span>Diretores ou conselheiros</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_3" value="Estagiários"> <span>Estagiários</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_5_7_3" value="Aprendizes"> <span>Aprendizes</span></label>
+</div>
+<div class="extra" data-label="Quantidade aproximada de cada um:"><label>Quantidade aproximada de cada um:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+</div>
+<div class="sub"><h2 class="title" data-out="h2">5.8 Fechamento mensal e contabilidade</h2>
+<div class="q" data-qid="5.8.1" data-type="text" data-text="Descreva como é o fechamento da folha hoje: etapas, datas e responsáveis.">
+<div class="qh"><span class="qid">5.8.1</span><span class="qt">Descreva como é o fechamento da folha hoje: etapas, datas e responsáveis.</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="5.8.2" data-type="single" data-text="Como a contabilidade recebe a folha?">
+<div class="qh"><span class="qid">5.8.2</span><span class="qt">Como a contabilidade recebe a folha?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_2" value="Lança manualmente"> <span>Lança manualmente</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_2" value="Recebe um arquivo"> <span>Recebe um arquivo</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_2" value="Usa relatórios impressos ou em PDF"> <span>Usa relatórios impressos ou em PDF</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_2" value="Ainda não definido"> <span>Ainda não definido</span></label>
+</div>
+</div>
+<div class="q" data-qid="5.8.3" data-type="single" data-text="Há necessidade de contabilizar a folha por competência diferente da data de pagamento (por exemplo, IRRF pago no mês seguinte)?">
+<div class="qh"><span class="qid">5.8.3</span><span class="qt">Há necessidade de contabilizar a folha por competência diferente da data de pagamento (por exemplo, IRRF pago no mês seguinte)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_3" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_3" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_5_8_3" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, explique:"><label>Se sim, explique:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">6. Integrações, relatórios e Portal do Empregado</h1>
+<div class="q" data-qid="6.1" data-type="multi" data-text="Quais sistemas precisam enviar ou receber informações da folha?">
+<div class="qh"><span class="qid">6.1</span><span class="qt">Quais sistemas precisam enviar ou receber informações da folha?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="Ponto"> <span>Ponto</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="RH ou ERP"> <span>RH ou ERP</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="Financeiro"> <span>Financeiro</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="Benefícios (VT, VA)"> <span>Benefícios (VT, VA)</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="Plano de saúde"> <span>Plano de saúde</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="Contabilidade"> <span>Contabilidade</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_6_1" value="Assinatura de holerite"> <span>Assinatura de holerite</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_6_1" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="6.2" data-type="text" data-text="Quais relatórios a empresa usa todo mês? (por exemplo, quantidade de empregados, horas extras, custo por área)">
+<div class="qh"><span class="qid">6.2</span><span class="qt">Quais relatórios a empresa usa todo mês? (por exemplo, quantidade de empregados, horas extras, custo por área)</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="6.3" data-type="single" data-text="A empresa tem modelos próprios de recibos ou relatórios?">
+<div class="qh"><span class="qid">6.3</span><span class="qt">A empresa tem modelos próprios de recibos ou relatórios?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_6_3" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_3" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_3" value="Não sei"> <span>Não sei</span></label>
+</div>
+<div class="extra" data-label="Se sim, quais:"><label>Se sim, quais:</label><textarea rows="2" placeholder="Escreva aqui"></textarea></div>
+</div>
+<div class="q" data-qid="6.4" data-type="single" data-text="Como o holerite é entregue hoje?">
+<div class="qh"><span class="qid">6.4</span><span class="qt">Como o holerite é entregue hoje?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_6_4" value="Papel"> <span>Papel</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_4" value="E-mail"> <span>E-mail</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_4" value="Aplicativo"> <span>Aplicativo</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_4" value="Portal"> <span>Portal</span></label>
+<label class="opt other"><input class="opt-in" type="radio" name="q_6_4" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="6.5" data-type="single" data-text="Há interesse em entregar o holerite e outros documentos pelo celular (Portal do Empregado e aplicativo Domínio Para Você)?">
+<div class="qh"><span class="qid">6.5</span><span class="qt">Há interesse em entregar o holerite e outros documentos pelo celular (Portal do Empregado e aplicativo Domínio Para Você)?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_6_5" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_5" value="Talvez, queremos conhecer"> <span>Talvez, queremos conhecer</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_6_5" value="Não"> <span>Não</span></label>
+</div>
+</div>
+<div class="q" data-qid="6.6" data-type="text" data-text="Há arquivos que precisam ser gerados para banco, sindicato ou outros órgãos?">
+<div class="qh"><span class="qid">6.6</span><span class="qt">Há arquivos que precisam ser gerados para banco, sindicato ou outros órgãos?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">7. Acessos e usuários</h1>
+<div class="q" data-qid="7.1" data-type="text" data-text="Quantas pessoas vão acessar o sistema?">
+<div class="qh"><span class="qid">7.1</span><span class="qt">Quantas pessoas vão acessar o sistema?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="7.2" data-type="text" data-text="Quem será o administrador do sistema (usuário com acesso total, no máximo 1 ou 2 pessoas)?">
+<div class="qh"><span class="qid">7.2</span><span class="qt">Quem será o administrador do sistema (usuário com acesso total, no máximo 1 ou 2 pessoas)?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="7.3" data-type="single" data-text="Os usuários já têm e-mail cadastrado no Onvio?">
+<div class="qh"><span class="qid">7.3</span><span class="qt">Os usuários já têm e-mail cadastrado no Onvio?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="radio" name="q_7_3" value="Sim"> <span>Sim</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_7_3" value="Não"> <span>Não</span></label>
+<label class="opt"><input class="opt-in" type="radio" name="q_7_3" value="Não sei"> <span>Não sei</span></label>
+</div>
+</div>
+</section>
+<section class="card"><h1 class="title" data-out="h1">8. Expectativas</h1>
+<div class="q" data-qid="8.1" data-type="text" data-text="O que precisa dar certo para considerarem a implantação um sucesso?">
+<div class="qh"><span class="qid">8.1</span><span class="qt">O que precisa dar certo para considerarem a implantação um sucesso?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="8.2" data-type="multi" data-text="O que mais preocupa vocês na mudança?">
+<div class="qh"><span class="qid">8.2</span><span class="qt">O que mais preocupa vocês na mudança?</span></div>
+<div class="opts">
+<label class="opt"><input class="opt-in" type="checkbox" name="q_8_2" value="Prazo"> <span>Prazo</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_8_2" value="Cálculos diferentes do sistema atual"> <span>Cálculos diferentes do sistema atual</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_8_2" value="eSocial"> <span>eSocial</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_8_2" value="Equipe com pouca experiência"> <span>Equipe com pouca experiência</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_8_2" value="Conferência da conversão"> <span>Conferência da conversão</span></label>
+<label class="opt"><input class="opt-in" type="checkbox" name="q_8_2" value="Integração com ponto ou outros sistemas"> <span>Integração com ponto ou outros sistemas</span></label>
+<label class="opt other"><input class="opt-in" type="checkbox" name="q_8_2" value="Outro:" data-other="Outro:"> <span>Outro:</span> <input class="otxt" type="text" placeholder="escreva aqui"></label>
+</div>
+</div>
+<div class="q" data-qid="8.3" data-type="text" data-text="Se pudessem mudar uma coisa na folha de hoje, o que seria?">
+<div class="qh"><span class="qid">8.3</span><span class="qt">Se pudessem mudar uma coisa na folha de hoje, o que seria?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="8.4" data-type="text" data-text="Quem será o contato principal da empresa durante a implantação e qual o melhor horário para falar?">
+<div class="qh"><span class="qid">8.4</span><span class="qt">Quem será o contato principal da empresa durante a implantação e qual o melhor horário para falar?</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+<div class="q" data-qid="8.5" data-type="text" data-text="Observações adicionais">
+<div class="qh"><span class="qid">8.5</span><span class="qt">Observações adicionais</span></div>
+<textarea class="main" rows="2" placeholder="Escreva sua resposta aqui"></textarea>
+</div>
+</section>
+</form>
+<div class="actions">
+<div style="margin-bottom:10px"><b>Terminou?</b> Salve e gere o arquivo TXT com as suas respostas.</div>
+<div class="aviso"><div class="ic">!</div><div><b>IMPORTANTE: depois de gerar o arquivo TXT com as respostas, envie-o para o Analista de Implantação responsável pelos seus treinamentos.</b><span class="s">Sem esse arquivo não conseguimos analisar as suas respostas nem montar o cronograma da sua implantação.</span></div></div>
+<button class="big-gen" id="btn-gerar2" type="button">&#11015; GERAR TXT COM AS RESPOSTAS<small>Clique aqui para baixar o arquivo e enviá-lo ao seu Analista de Implantação</small></button>
+<button id="btn-salvar2" type="button" style="font-size:16px;padding:12px 24px;color:#123015;border-color:#123015">Salvar</button>
+<div id="result">
+<p><b>Arquivo gerado:</b> <span id="fname"></span> (verifique a pasta Downloads)<br><span id="contato"></span></p>
+<div class="aviso" style="margin:10px 0"><div class="ic">!</div><div><b>Agora envie este arquivo TXT para o Analista de Implantação responsável pelos seus treinamentos.</b><span class="s">Você pode anexá-lo ao e-mail ou à conversa do Teams com o seu analista.</span></div></div>
+<p style="font-size:13px">Se o download não começou, use o botão "Baixar novamente". Confira o texto abaixo, se quiser, antes de enviar.</p>
+<textarea id="preview" readonly></textarea>
+<div style="margin-top:8px"><button id="btn-baixar" type="button">Baixar novamente</button> <button id="btn-copiar" type="button">Copiar texto</button></div>
+</div>
+<div style="margin-top:14px"><button id="btn-limpar" type="button" style="font-size:12px;color:#888;border-color:#ccc">Limpar todas as respostas</button></div>
+</div>
+</main>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><div class="hd">Arquivo TXT gerado!</div><div class="bd"><p style="margin-top:0">O arquivo <b id="mname"></b> foi baixado para a pasta <b>Downloads</b> do seu computador.</p><p style="margin-bottom:0;color:#d64000;font-weight:bold;font-size:16px">Envie este arquivo TXT para o Analista de Implantação responsável pelos seus treinamentos.</p></div><div class="ft"><button class="primary" id="btn-ok" type="button" style="font-size:15px;padding:10px 24px">Entendi</button></div></div></div>
+<footer>Domínio Empresarial | Formulário de alinhamento para a implantação da Folha</footer>
+<script>
+const CONTATO = "";
+const KEY = "dominio_form_alinhamento_v3";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const isVisible = el => !el.closest(".hidden");
+const fmtDate = v => { if (!v) return ""; const p = v.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
+
+function answerOf(q) {
+  const type = q.dataset.type, lines = [];
+  if (type === "text") { const v = $("textarea.main", q).value.trim(); if (v) lines.push(v); }
+  else if (type === "date") { const v = $("input.main", q).value; if (v) lines.push(fmtDate(v)); }
+  else if (type === "single" || type === "multi") {
+    $$("input.opt-in:checked", q).forEach(i => {
+      let t = i.value;
+      if (i.dataset.other) { const o = $("input.otxt", i.closest("label")).value.trim(); t = i.dataset.other + " " + (o || "(não detalhado)"); }
+      lines.push("☒ " + t);
+    });
+  }
+  else if (type === "scale") { const c = $("input:checked", q); if (c) lines.push("Nota: " + c.value); }
+  else if (type === "doc") {
+    const c = $("input.opt-in:checked", q);
+    if (c) { let t = "Situação: " + c.value; if (c.value === "Enviarei até") { const d = $("input.dtx", q).value; t += " " + (d ? fmtDate(d) : "(data não informada)"); } lines.push(t); }
+  }
+  $$(".extra", q).forEach(x => {
+    const inp = $("textarea,input", x); let v = inp.type === "date" ? fmtDate(inp.value) : inp.value.trim();
+    if (v) lines.push(x.dataset.label + " " + v);
+  });
+  return lines;
+}
+
+function updateCond() {
+  const sel = $("input[name=q_2_1]:checked");
+  const letter = sel ? sel.dataset.sets : null;
+  $$(".sub[data-cond]").forEach(s => s.classList.toggle("hidden", s.dataset.cond !== letter));
+  const h = $("#condhint"); if (h) h.style.display = letter ? "none" : "block";
+}
+
+function updateProgress() {
+  const qs = $$(".q").filter(isVisible);
+  const done = qs.filter(q => answerOf(q).length > 0).length;
+  $("#prog i").style.width = (qs.length ? Math.round(done * 100 / qs.length) : 0) + "%";
+  $("#progtxt").textContent = done + " de " + qs.length + " perguntas respondidas";
+}
+
+function saveDraft(manual) {
+  const st = $$("input,textarea").filter(e => e.closest("#form")).map(e => (e.type === "checkbox" || e.type === "radio") ? e.checked : e.value);
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { ok = false; }
+  const s = $("#saved"); if (s) s.textContent = ok ? "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+  if (manual) alert(ok ? "Respostas salvas neste computador. Você pode fechar a página e continuar depois, no mesmo navegador." : "Não foi possível salvar neste navegador. Gere o TXT para não perder as respostas.");
+}
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(KEY); if (!raw) return false;
+    const st = JSON.parse(raw), els = $$("input,textarea").filter(e => e.closest("#form"));
+    if (st.length !== els.length) return false;
+    els.forEach((e, i) => { if (e.type === "checkbox" || e.type === "radio") e.checked = !!st[i]; else e.value = st[i]; });
+    return true;
+  } catch (e) { return false; }
+}
+
+function build() {
+  const L = [], now = new Date();
+  L.push("FORMULÁRIO DE ALINHAMENTO PARA A IMPLANTAÇÃO DA FOLHA - DOMÍNIO EMPRESARIAL");
+  L.push("Gerado em: " + now.toLocaleDateString("pt-BR") + " " + now.toLocaleTimeString("pt-BR"));
+  L.push("Legenda: ☒ = opção marcada pelo cliente. Perguntas sem resposta aparecem como (sem resposta).");
+  const sel = $("input[name=q_2_1]:checked");
+  L.push("Cenário de origem informado (2.1): " + (sel ? sel.value : "(não informado)"));
+  const skipped = $$(".sub[data-cond].hidden").map(s => s.dataset.cond);
+  if (skipped.length) L.push("Partes não aplicáveis, não preenchidas: " + skipped.map(x => "2" + x).join(", "));
+  $$("[data-out],.q").forEach(el => {
+    if (!isVisible(el)) return;
+    if (el.dataset.out === "h1") { L.push("", "=".repeat(70), el.textContent.toUpperCase(), "=".repeat(70)); return; }
+    if (el.dataset.out === "h2") { L.push("", "--- " + el.textContent + " ---"); return; }
+    const ans = answerOf(el);
+    L.push("", "[" + el.dataset.qid + "] " + el.dataset.text);
+    if (!ans.length) L.push("  (sem resposta)");
+    else ans.forEach(a => a.split("\n").forEach(l => L.push("  " + l)));
+  });
+  return L.join("\r\n");
+}
+
+function download(txt, name) {
+  const blob = new Blob(["\ufeff" + txt], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+let lastTxt = "", lastName = "";
+function gerar() {
+  const emp = $('[data-qid="0.1"] textarea.main').value.trim();
+  if (!emp) { alert("Preencha a razão social (pergunta 0.1) antes de gerar o arquivo."); $('[data-qid="0.1"]').scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  lastTxt = build();
+  lastName = "Respostas - " + emp.replace(/[\\/:*?"<>|\r\n]/g, "").slice(0, 60) + " - " + new Date().toLocaleDateString("pt-BR").split("/").reverse().join("-") + ".txt";
+  download(lastTxt, lastName);
+  $("#result").style.display = "block";
+  $("#preview").value = lastTxt;
+  $("#fname").textContent = lastName;
+  if (CONTATO) $("#contato").innerHTML = "Envie o arquivo para: <b>" + CONTATO + "</b>";
+  saveDraft();
+  $("#mname").textContent = lastName;
+  $("#modal").style.display = "flex";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = $("#form");
+  form.addEventListener("input", e => {
+    if (e.target.classList.contains("otxt")) { const i = $("input.opt-in", e.target.closest("label")); if (i && !i.checked) i.checked = true; }
+    if (e.target.classList.contains("dtx")) { const i = $("input.opt-in", e.target.closest("label")); if (i && !i.checked) i.checked = true; }
+    updateCond(); updateProgress(); saveDraft();
+  });
+  form.addEventListener("change", () => { updateCond(); updateProgress(); saveDraft(); });
+  const restored = loadDraft();
+  if (restored) $("#restored").style.display = "inline";
+  updateCond(); updateProgress();
+  $("#btn-gerar").onclick = gerar; $("#btn-gerar2").onclick = gerar;
+  $("#btn-salvar").onclick = () => saveDraft(true); $("#btn-salvar2").onclick = () => saveDraft(true);
+  $("#btn-ok").onclick = () => { $("#modal").style.display = "none"; $("#result").scrollIntoView({ behavior: "smooth" }); };
+  $("#btn-baixar").onclick = () => download(lastTxt, lastName);
+  $("#btn-copiar").onclick = () => { const t = $("#preview"); t.select(); navigator.clipboard ? navigator.clipboard.writeText(t.value) : document.execCommand("copy"); $("#btn-copiar").textContent = "Copiado"; };
+  $("#btn-limpar").onclick = () => { if (confirm("Apagar todas as respostas deste formulário?")) { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); } };
+});
+</script>
+</body></html>
